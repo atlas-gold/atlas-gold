@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAS GOLD — Premium Moroccan Argan Oil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --bg:#0F0F0F;
+    --bg-soft:#161513;
+    --gold:#C8A96A;
+    --gold-light:#E4CFA0;
+    --gold-deep:#9C7F49;
+    --white:#F3F1EC;
+    --muted:#B9B4A9;
+    --line:rgba(200,169,106,0.22);
+    --glass:rgba(15,15,15,0.55);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--white);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+
+  h1,h2,h3,h4,.serif{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    letter-spacing:0.5px;
+  }
+
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  button{font-family:'Jost',sans-serif;cursor:pointer;border:none;background:none;color:inherit;}
+
+  ::selection{background:var(--gold);color:#0F0F0F;}
+
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:0.72rem;
+    color:var(--gold);
+    font-weight:500;
+  }
+
+  .container{
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 6vw;
+  }
+
+  /* ============ LOADER ============ */
+  #loader{
+    position:fixed;inset:0;z-index:9999;
+    background:var(--bg);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transition:opacity 0.9s ease, visibility 0.9s ease;
+    gap:22px;
+  }
+  #loader.hidden{opacity:0;visibility:hidden;}
+  .drop-wrap{width:70px;height:110px;position:relative;}
+  .drop{
+    position:absolute;left:50%;top:-40px;
+    width:14px;height:14px;
+    background:var(--gold);
+    border-radius:0 50% 50% 50%;
+    transform:translateX(-50%) rotate(45deg);
+    animation:fall 1.6s cubic-bezier(.6,0,.9,.4) infinite;
+  }
+  @keyframes fall{
+    0%{top:-40px;opacity:0;}
+    10%{opacity:1;}
+    55%{top:78px;opacity:1;transform:translateX(-50%) rotate(45deg) scale(1);}
+    58%{top:82px;transform:translateX(-50%) rotate(45deg) scale(1.3,0.6);opacity:1;}
+    62%{opacity:0;}
+    100%{opacity:0;}
+  }
+  .ripple{
+    position:absolute;bottom:0;left:50%;
+    width:10px;height:10px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    transform:translateX(-50%);
+    animation:ripple 1.6s ease-out infinite;
+    opacity:0;
+  }
+  .ripple.r2{animation-delay:0.15s;}
+  @keyframes ripple{
+    0%,54%{opacity:0;width:10px;height:10px;}
+    58%{opacity:0.8;width:10px;height:6px;}
+    100%{opacity:0;width:70px;height:20px;}
+  }
+  .loader-text{
+    font-family:'Cormorant Garamond',serif;
+    letter-spacing:6px;
+    font-size:0.85rem;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+
+  /* ============ NAVBAR ============ */
+  header{
+    position:fixed;top:0;left:0;width:100%;z-index:1000;
+    background:var(--glass);
+    backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    border-bottom:1px solid var(--line);
+    transition:padding 0.4s ease, background 0.4s ease;
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 6vw;
+    transition:padding 0.4s ease;
+  }
+  header.scrolled nav{padding:14px 6vw;}
+  .logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.6rem;
+    letter-spacing:4px;
+    color:var(--white);
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo span{color:var(--gold);}
+  .nav-links{
+    display:flex;gap:46px;
+  }
+  .nav-links a{
+    font-size:0.85rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--white);
+    position:relative;
+    padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+    background:var(--gold);transition:width 0.35s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex;align-items:center;gap:26px;}
+  .icon-btn{font-size:1.05rem;color:var(--white);transition:color 0.3s ease,transform 0.3s ease;}
+  .icon-btn:hover{color:var(--gold);transform:translateY(-2px);}
+  .burger{display:none;font-size:1.3rem;color:var(--white);z-index:1100;}
+
+  .mobile-menu{
+    position:fixed;top:0;right:-100%;
+    width:78%;max-width:340px;height:100vh;
+    background:#0c0c0c;
+    border-left:1px solid var(--line);
+    z-index:1050;
+    transition:right 0.5s cubic-bezier(.77,0,.18,1);
+    display:flex;flex-direction:column;
+    padding:100px 40px;gap:32px;
+  }
+  .mobile-menu.open{right:0;}
+  .mobile-menu a{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.6rem;color:var(--white);
+  }
+  .overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,0.6);
+    z-index:1040;opacity:0;visibility:hidden;transition:0.4s ease;
+  }
+  .overlay.show{opacity:1;visibility:visible;}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;height:100vh;min-height:640px;
+    display:flex;align-items:center;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:url('https://images.unsplash.com/photo-1509824227185-9c5a01ceba0d?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    filter:brightness(0.4) saturate(1.05);
+    transform:scale(1.08);
+  }
+  .hero::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(15,15,15,0.35) 0%, rgba(15,15,15,0.55) 55%, var(--bg) 100%);
+  }
+  .hero-content{
+    position:relative;z-index:2;max-width:680px;
+    padding:0 6vw;
+  }
+  .hero-content .eyebrow{margin-bottom:18px;display:inline-block;}
+  .hero-content h1{
+    font-size:clamp(2.6rem,6vw,4.6rem);
+    line-height:1.08;color:var(--white);
+    margin-bottom:22px;
+  }
+  .hero-content h1 em{
+    font-style:italic;color:var(--gold-light);
+  }
+  .hero-content p{
+    color:var(--muted);font-size:1.05rem;max-width:480px;margin-bottom:36px;
+  }
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:12px;
+    background:var(--gold);color:#141210;
+    padding:16px 36px;
+    font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;
+    border-radius:2px;
+    transition:background 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .btn-primary:hover{
+    background:var(--gold-light);
+    transform:translateY(-3px);
+    box-shadow:0 14px 30px -10px rgba(200,169,106,0.5);
+  }
+  .btn-outline{
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid var(--gold);
+    color:var(--white);
+    padding:15px 34px;
+    font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;
+    transition:0.35s ease;
+  }
+  .btn-outline:hover{background:var(--gold);color:#141210;}
+
+  .scroll-cue{
+    position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    color:var(--muted);font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;
+    z-index:2;
+  }
+  .scroll-line{width:1px;height:46px;background:linear-gradient(var(--gold), transparent);animation:pulseLine 2s ease-in-out infinite;}
+  @keyframes pulseLine{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+  /* ============ SECTION GENERIC ============ */
+  section{padding:130px 0;position:relative;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 70px;}
+  .section-head .eyebrow{display:block;margin-bottom:14px;}
+  .section-head h2{font-size:clamp(2rem,4vw,3rem);color:var(--white);}
+  .section-head p{color:var(--muted);margin-top:16px;font-size:1rem;}
+
+  .divider{
+    width:60px;height:1px;background:var(--gold);margin:26px auto 0;
+  }
+
+  .fade-up{opacity:0;transform:translateY(40px);transition:opacity 0.9s ease, transform 0.9s ease;}
+  .fade-up.visible{opacity:1;transform:translateY(0);}
+
+  /* ============ BENEFITS ============ */
+  .benefits{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .benefit-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+    background:var(--line);
+  }
+  .benefit-card{
+    background:var(--bg-soft);
+    padding:50px 30px;text-align:center;
+    transition:background 0.4s ease;
+  }
+  .benefit-card:hover{background:#1c1a16;}
+  .benefit-card i{font-size:1.8rem;color:var(--gold);margin-bottom:20px;}
+  .benefit-card h4{font-size:1.25rem;color:var(--white);margin-bottom:10px;letter-spacing:0.5px;}
+  .benefit-card p{font-size:0.85rem;color:var(--muted);}
+
+  /* ============ PRODUCTS ============ */
+  .product-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:34px;
+  }
+  .product-card{
+    background:linear-gradient(180deg,#161513,#100f0d);
+    border:1px solid var(--line);
+    overflow:hidden;
+    position:relative;
+    transition:transform 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+  }
+  .product-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 30px 50px -20px rgba(0,0,0,0.6);
+    border-color:var(--gold);
+  }
+  .product-media{
+    height:300px;overflow:hidden;position:relative;
+  }
+  .product-media img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform 0.8s ease;
+  }
+  .product-card:hover .product-media img{transform:scale(1.08);}
+  .product-tag{
+    position:absolute;top:16px;left:16px;
+    background:var(--gold);color:#141210;
+    font-size:0.68rem;letter-spacing:1.5px;text-transform:uppercase;
+    padding:6px 12px;font-weight:500;
+  }
+  .product-info{padding:28px 26px 32px;}
+  .product-info .cat{font-size:0.72rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;}
+  .product-info h3{font-size:1.5rem;color:var(--white);margin:10px 0 8px;}
+  .product-info p{font-size:0.88rem;color:var(--muted);margin-bottom:18px;}
+  .product-foot{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  .price{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold-light);}
+  .add-btn{
+    width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:var(--gold);
+    transition:0.35s ease;
+  }
+  .add-btn:hover{background:var(--gold);color:#141210;transform:rotate(90deg);}
+
+  /* ============ ABOUT ============ */
+  .about{
+    display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  }
+  .about-media{position:relative;}
+  .about-media img{border-radius:2px;width:100%;height:520px;object-fit:cover;}
+  .about-media .frame{
+    position:absolute;top:24px;left:24px;right:-24px;bottom:-24px;
+    border:1px solid var(--gold);z-index:-1;
+  }
+  .about-text .eyebrow{display:block;margin-bottom:16px;}
+  .about-text h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:24px;}
+  .about-text p{color:var(--muted);margin-bottom:18px;}
+  .about-stats{display:flex;gap:50px;margin-top:36px;}
+  .about-stats div h3{font-size:2.2rem;color:var(--gold);}
+  .about-stats div span{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;}
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonials{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+  .test-card{
+    background:var(--bg);border:1px solid var(--line);padding:40px 34px;
+    transition:transform 0.4s ease, border-color 0.4s ease;
+  }
+  .test-card:hover{transform:translateY(-6px);border-color:var(--gold);}
+  .stars{color:var(--gold);margin-bottom:20px;font-size:0.85rem;letter-spacing:3px;}
+  .test-card p{color:var(--white);font-size:0.98rem;font-style:italic;margin-bottom:26px;font-family:'Cormorant Garamond',serif;font-size:1.15rem;line-height:1.7;}
+  .test-person{display:flex;align-items:center;gap:14px;}
+  .test-person img{width:44px;height:44px;border-radius:50%;object-fit:cover;}
+  .test-person h5{font-size:0.95rem;color:var(--white);}
+  .test-person span{font-size:0.75rem;color:var(--muted);}
+
+  /* ============ FAQ ============ */
+  .faq-list{max-width:800px;margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:28px 4px;cursor:pointer;
+  }
+  .faq-q h4{font-size:1.2rem;color:var(--white);font-weight:400;}
+  .faq-q i{color:var(--gold);transition:transform 0.4s ease;}
+  .faq-item.open .faq-q i{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0;overflow:hidden;transition:max-height 0.45s ease;
+  }
+  .faq-a p{padding:0 4px 26px;color:var(--muted);font-size:0.92rem;max-width:640px;}
+
+  /* ============ NEWSLETTER ============ */
+  .newsletter{
+    text-align:center;
+    background:linear-gradient(180deg, var(--bg), #17140d);
+    border-top:1px solid var(--line);
+  }
+  .newsletter h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:16px;}
+  .newsletter p{color:var(--muted);max-width:520px;margin:0 auto 36px;}
+  .news-form{
+    display:flex;max-width:460px;margin:0 auto;
+    border:1px solid var(--gold);
+  }
+  .news-form input{
+    flex:1;background:transparent;border:none;outline:none;
+    padding:16px 20px;color:var(--white);font-family:'Jost',sans-serif;font-size:0.9rem;
+  }
+  .news-form input::placeholder{color:var(--muted);}
+  .news-form button{
+    background:var(--gold);color:#141210;padding:0 30px;
+    font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;
+    transition:background 0.3s ease;
+  }
+  .news-form button:hover{background:var(--gold-light);}
+  .news-msg{margin-top:16px;font-size:0.85rem;color:var(--gold-light);min-height:20px;}
+
+  /* ============ FOOTER ============ */
+  footer{background:#0a0a0a;border-top:1px solid var(--line);padding:90px 0 0;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;padding-bottom:60px;
+  }
+  .footer-brand .logo{margin-bottom:18px;}
+  .footer-brand p{color:var(--muted);font-size:0.9rem;max-width:280px;margin-bottom:24px;}
+  .social-row{display:flex;gap:14px;}
+  .social-row a{
+    width:38px;height:38px;border:1px solid var(--line);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:var(--white);
+    transition:0.3s ease;
+  }
+  .social-row a:hover{background:var(--gold);border-color:var(--gold);color:#141210;transform:translateY(-3px);}
+  .footer-col h5{
+    color:var(--white);font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:22px;
+  }
+  .footer-col ul li{margin-bottom:12px;}
+  .footer-col ul li a{color:var(--muted);font-size:0.9rem;transition:color 0.3s ease;}
+  .footer-col ul li a:hover{color:var(--gold);}
+  .footer-bottom{
+    border-top:1px solid var(--line);padding:26px 0;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:0.8rem;color:var(--muted);
+  }
+
+  /* ============ BACK TO TOP ============ */
+  #backTop{
+    position:fixed;bottom:30px;right:30px;
+    width:48px;height:48px;border-radius:50%;
+    background:var(--gold);color:#141210;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1rem;z-index:900;
+    opacity:0;visibility:hidden;transform:translateY(20px);
+    transition:0.4s ease;
+  }
+  #backTop.show{opacity:1;visibility:visible;transform:translateY(0);}
+  #backTop:hover{background:var(--gold-light);}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1024px){
+    .benefit-grid{grid-template-columns:repeat(2,1fr);}
+    .product-grid{grid-template-columns:repeat(2,1fr);}
+    .about{grid-template-columns:1fr;gap:50px;}
+    .about-media img{height:400px;}
+    .test-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:720px){
+    .nav-links{display:none;}
+    .burger{display:block;}
+    .benefit-grid{grid-template-columns:1fr;}
+    .product-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:40px;}
+    .footer-bottom{flex-direction:column;gap:10px;text-align:center;}
+    .news-form{flex-direction:column;border:none;gap:12px;}
+    .news-form input{border:1px solid var(--gold);}
+    section{padding:90px 0;}
+  }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="drop-wrap">
+    <div class="drop"></div>
+    <div class="ripple"></div>
+    <div class="ripple r2"></div>
+  </div>
+  <div class="loader-text">Atlas Gold</div>
+</div>
+
+<header id="siteHeader">
+  <nav>
+    <a href="#home" class="logo">ATLAS <span>GOLD</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#products" class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></a>
+      <a href="#products" class="icon-btn"><i class="fa-solid fa-bag-shopping"></i></a>
+      <button class="burger" id="burgerBtn"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </nav>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Home</a>
+  <a href="#products">Products</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content fade-up visible">
+    <span class="eyebrow">Liquid Gold of Morocco</span>
+    <h1>Pure Argan Oil, <em>Pressed by Hand</em> in the Atlas Mountains</h1>
+    <p>Cold-pressed, 100% organic Moroccan argan oil — harvested by cooperatives in the Souss Valley and bottled for the modern ritual of luxury skincare.</p>
+    <a href="#products" class="btn-primary">Shop The Collection <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="container">
+    <div class="benefit-grid">
+      <div class="benefit-card fade-up">
+        <i class="fa-solid fa-leaf"></i>
+        <h4>100% Organic</h4>
+        <p>Grown and harvested without pesticides in certified organic groves.</p>
+      </div>
+      <div class="benefit-card fade-up">
+        <i class="fa-solid fa-droplet"></i>
+        <h4>Cold Pressed</h4>
+        <p>Extracted at low temperature to preserve every nutrient and antioxidant.</p>
+      </div>
+      <div class="benefit-card fade-up">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <h4>Made in Morocco</h4>
+        <p>Sourced directly from women's cooperatives in the Souss Valley.</p>
+      </div>
+      <div class="benefit-card fade-up">
+        <i class="fa-solid fa-gem"></i>
+        <h4>Premium Quality</h4>
+        <p>Triple-filtered, dermatologically tested and cruelty free.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="eyebrow">Featured Collection</span>
+      <h2>Our Signature Products</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card fade-up">
+        <div class="product-media">
+          <span class="product-tag">Bestseller</span>
+          <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?q=80&w=800&auto=format&fit=crop" alt="Pure Argan Oil bottle">
+        </div>
+        <div class="product-info">
+          <span class="cat">Face &amp; Body</span>
+          <h3>Pure Argan Oil</h3>
+          <p>Our original 100ml cold-pressed argan oil, unrefined and lightly scented.</p>
+          <div class="product-foot">
+            <span class="price">$48.00</span>
+            <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card fade-up">
+        <div class="product-media">
+          <span class="product-tag">New</span>
+          <img src="https://images.unsplash.com/photo-1631730359585-38a4935cbec4?q=80&w=800&auto=format&fit=crop" alt="Argan Hair Serum">
+        </div>
+        <div class="product-info">
+          <span class="cat">Hair Care</span>
+          <h3>Golden Hair Serum</h3>
+          <p>A silky blend that restores shine and tames frizz from root to tip.</p>
+          <div class="product-foot">
+            <span class="price">$36.00</span>
+            <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card fade-up">
+        <div class="product-media">
+          <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800&auto=format&fit=crop" alt="Culinary Argan Oil">
+        </div>
+        <div class="product-info">
+          <span class="cat">Culinary</span>
+          <h3>Toasted Culinary Oil</h3>
+          <p>Roasted argan oil with a rich, nutty flavor for the refined table.</p>
+          <div class="product-foot">
+            <span class="price">$32.00</span>
+            <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card fade-up">
+        <div class="product-media">
+          <span class="product-tag">Limited</span>
+          <img src="https://images.unsplash.com/photo-1585232351009-aa87416fca90?q=80&w=800&auto=format&fit=crop" alt="Argan Face Serum">
+        </div>
+        <div class="product-info">
+          <span class="cat">Skincare</span>
+          <h3>Radiance Face Serum</h3>
+          <p>A concentrated night serum infused with vitamin E and argan oil.</p>
+          <div class="product-foot">
+            <span class="price">$62.00</span>
+            <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card fade-up">
+        <div class="product-media">
+          <img src="https://images.unsplash.com/photo-1600428853876-fb5a850b444c?q=80&w=800&auto=format&fit=crop" alt="Argan Body Butter">
+        </div>
+        <div class="product-info">
+          <span class="cat">Body</span>
+          <h3>Argan Body Butter</h3>
+          <p>Whipped shea and argan butter for deep, long-lasting hydration.</p>
+          <div class="product-foot">
+            <span class="price">$44.00</span>
+            <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card fade-up">
+        <div class="product-media">
+          <span class="product-tag">Gift Set</span>
+          <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?q=80&w=800&auto=format&fit=crop" alt="Atlas Gold Gift Set">
+        </div>
+        <div class="product-info">
+          <span class="cat">Collection</span>
+          <h3>The Atlas Ritual Set</h3>
+          <p>Our four signature products, boxed in hand-finished packaging.</p>
+          <div class="product-foot">
+            <span class="price">$140.00</span>
+            <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about">
+    <div class="about-media fade-up">
+      <div class="frame"></div>
+      <img src="https://images.unsplash.com/photo-1596178060810-72660ee8bd0b?q=80&w=900&auto=format&fit=crop" alt="Argan tree grove in Morocco">
+    </div>
+    <div class="about-text fade-up">
+      <span class="eyebrow">Our Story</span>
+      <h2>From the Souss Valley to Your Vanity</h2>
+      <p>Atlas Gold was born from a single promise: to bring the purest argan oil out of Morocco without compromise. Every bottle begins with argan kernels cracked by hand by women's cooperatives who have practiced this craft for generations.</p>
+      <p>We cold-press within hours of cracking, filter naturally, and bottle in small batches — preserving the vitamin E, essential fatty acids, and antioxidants that make argan oil the most coveted botanical in the world.</p>
+      <div class="about-stats">
+        <div>
+          <h3>12+</h3>
+          <span>Years Sourcing</span>
+        </div>
+        <div>
+          <h3>300+</h3>
+          <span>Cooperative Women</span>
+        </div>
+        <div>
+          <h3>40k</h3>
+          <span>Bottles Shipped</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="eyebrow">Testimonials</span>
+      <h2>Loved by Our Customers</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="test-grid">
+      <div class="test-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>My skin has never felt this soft. A few drops at night and I wake up glowing — worth every penny.</p>
+        <div class="test-person">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=crop" alt="Customer portrait">
+          <div>
+            <h5>Sarah Whitfield</h5>
+            <span>London, UK</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>The hair serum completely transformed my dry ends. It smells incredible and never feels greasy.</p>
+        <div class="test-person">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=100&auto=format&fit=crop" alt="Customer portrait">
+          <div>
+            <h5>Amira Haddad</h5>
+            <span>Dubai, UAE</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>You can taste the difference in the culinary oil — rich, toasted, nothing like supermarket versions.</p>
+        <div class="test-person">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" alt="Customer portrait">
+          <div>
+            <h5>Julien Marchand</h5>
+            <span>Lyon, France</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="eyebrow">Questions</span>
+      <h2>Frequently Asked Questions</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="faq-list fade-up">
+      <div class="faq-item">
+        <div class="faq-q"><h4>Is Atlas Gold argan oil 100% pure?</h4><i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>Yes. Every bottle contains 100% pure, unrefined argan oil with no additives, fillers, or synthetic fragrance.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>How is the oil extracted?</h4><i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>We use traditional cold-pressing methods performed by women's cooperatives in the Souss Valley, preserving nutrients that heat extraction destroys.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>Can I use it on both skin and hair?</h4><i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>Absolutely. Our Pure Argan Oil is versatile enough for face, body, hair, cuticles, and even as a light styling finish.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>Do you ship internationally?</h4><i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>Yes, we ship worldwide from our facility in Agadir, Morocco, with tracked delivery on every order.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>What is your return policy?</h4><i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>Unopened products can be returned within 30 days of delivery for a full refund.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter" id="contact">
+  <div class="container">
+    <span class="eyebrow">Stay Connected</span>
+    <h2>Join The Atlas Gold Circle</h2>
+    <p>Subscribe for early access to new products, rituals from the Atlas Mountains, and exclusive member offers.</p>
+    <form class="news-form" id="newsForm">
+      <input type="email" id="newsEmail" placeholder="Enter your email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="news-msg" id="newsMsg"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">ATLAS <span>GOLD</span></a>
+        <p>Premium, cold-pressed Moroccan argan oil — sourced ethically, bottled with intention, delivered worldwide.</p>
+        <div class="social-row">
+          <a href="https://www.instagram.com/officialatlasgold/"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#products">All Products</a></li>
+          <li><a href="#products">Skincare</a></li>
+          <li><a href="#products">Hair Care</a></li>
+          <li><a href="#products">Gift Sets</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="#">Agadir, Morocco</a></li>
+          <li><a href="mailto:official-atlas-gold@hotmail.com">official-atlas-gold@hotmail.com</a></li>
+          <li><a href="tel:+212500000000">+212 5 00 00 00 00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Atlas Gold. All rights reserved.</span>
+      <span>Crafted with care in the Atlas Mountains</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+  // Loader
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 900);
+  });
+
+  // Sticky navbar shrink
+  const header = document.getElementById('siteHeader');
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 60){
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+    if(window.scrollY > 500){
+      backTop.classList.add('show');
+    } else {
+      backTop.classList.remove('show');
+    }
+  });
+
+  backTop.addEventListener('click', () => {
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // Mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const overlay = document.getElementById('overlay');
+
+  function toggleMenu(){
+    mobileMenu.classList.toggle('open');
+    overlay.classList.toggle('show');
+    const icon = burger.querySelector('i');
+    if(mobileMenu.classList.contains('open')){
+      icon.classList.remove('fa-bars');
+      icon.classList.add('fa-xmark');
+    } else {
+      icon.classList.remove('fa-xmark');
+      icon.classList.add('fa-bars');
+    }
+  }
+
+  burger.addEventListener('click', toggleMenu);
+  overlay.addEventListener('click', toggleMenu);
+  document.querySelectorAll('.mobile-menu a').forEach(link => {
+    link.addEventListener('click', toggleMenu);
+  });
+
+  // Fade-in on scroll
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  fadeEls.forEach(el => observer.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Newsletter form
+  const newsForm = document.getElementById('newsForm');
+  const newsMsg = document.getElementById('newsMsg');
+  newsForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('newsEmail').value;
+    newsMsg.textContent = `Thank you — ${email} has been added to the Atlas Gold circle.`;
+    newsForm.reset();
+    setTimeout(() => { newsMsg.textContent = ''; }, 5000);
+  });
+
+  // Smooth scroll for internal anchors
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e){
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
